@@ -1,0 +1,42 @@
+:root {
+    --coral: #c86a52;
+    --paper: #faf8f5;
+    --paper-ink: #2c2c2c;
+    --paper-edge: #e0d9d0;
+    --teal: #2a9d8f;
+    --radius: 14px;
+    --shadow: 0 1px 0 #fff inset, 0 8px 24px rgba(0, 0, 0, .08);
+
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    line-height: 1.5;
+    font-weight: 400;
+
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--paper);
+    color: var(--paper-ink);
+}
+
+#root {
+    width: 100%;
+}
+
+a {
+    color: var(--coral);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+h1, h2, h3 {
+    font-family: "Playfair Display", Georgia, 'Times New Roman', Times, serif;
+}

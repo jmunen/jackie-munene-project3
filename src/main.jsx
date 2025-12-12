@@ -1,30 +1,42 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import MyPokemon from './pokemon/MyPokemon'
 import React from "react";
 import ReactDOM from "react-dom/client";
-import {
-  createBrowserRouter,
-  RouterProvider,
-  Route,
-} from "react-router-dom";
-import Login from './pokemon/Login';
-import AllPokemon from './pokemon/AllPokemon';
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import GamesList from "./pages/GamesList";
+import GamePage from "./pages/GamePage";
+import HomePage from "./pages/HomePage";
+import RulesPage from "./pages/RulesPage";
+import Layout from "./components/Layout";
+import ScoresPage from "./pages/ScoresPage";
+import './index.css';
 
 
 const router = createBrowserRouter([
   {
     path: "/",
-    element: <MyPokemon />,
-  },
-  {
-    path: "/login",
-    element: <Login />
-  },
-  {
-    path: "/allpokemon",
-    element: <AllPokemon />
-  }
+    element: <Layout />,
+    children: [
+      {
+        path: "/",
+        element: <HomePage />,
+      },
+      {
+        path: "/games",
+        element: <GamesList/>,
+      },
+      {
+        path: "/game/:id",
+        element: <GamePage/>
+      },
+      {
+        path: "/rules",
+        element: <RulesPage/>
+      },
+      {
+        path: "/scores",
+        element: <ScoresPage/>
+      }
+    ]
+}
 ]);
 
 ReactDOM.createRoot(document.getElementById("root")).render(
