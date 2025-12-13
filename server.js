@@ -14,7 +14,7 @@ app.use(cookieParser())
 app.use(express.urlencoded({ extended: true }));
 
 
-const MONGODB_URL = "mongodb+srv://munenej_db_user:1AN6Rkv51lyB3epl@cluster0.ytayhqx.mongodb.net/sudoku?retryWrites=true&w=majority";
+const MONGODB_URL = process.env.MONGODB_URL || "mongodb+srv://munenej_db_user:1AN6Rkv51lyB3epl@cluster0.ytayhqx.mongodb.net/sudoku?retryWrites=true&w=majority";
 mongoose.connect(MONGODB_URL);
 const db = mongoose.connection;
 db.on('error', console.error.bind(console, 'Error connecting to MongoDB:'));
@@ -189,6 +189,6 @@ app.get('*', function (req, res) {
 });
 
 
-app.listen(8000, function() {
+app.listen(process.env.PORT || 8000, function() {
     console.log("Starting server now...")
 })

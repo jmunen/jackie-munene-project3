@@ -34,17 +34,37 @@ function GamePage(){
             const flatBoard = Array.isArray(data.board[0]) ? data.board.flat() : data.board;
             const flatSolution = Array.isArray(data.solution[0]) ? data.solution.flat() : data.solution;
 
+            //If a currentBoard exists, load it, otherwise use original
+            let flatCurrentBoard = flatBoard;
+            if(data.currentBoard && data.currentBoard.length > 0) {
+                flatCurrentBoard = Array.isArray(data.currentBoard[0])
+                    ? data.currentBoard.flat()
+                    : data.currentBoard;
+            }
+
             setGame({
                 ...data,
                 board: flatBoard,
                 solution: flatSolution
             });
-            setBoard([...flatBoard]);
+            setBoard([...flatCurrentBoard]);
             setLoading(false);
             setGameStatus('playing');
         } catch (error) {
             console.error(`Error fetching game:`, error);
             setLoading(false);
+        }
+    };
+
+    const saveProgress = async (newBoard) => {
+        try {
+            await fetch(`/api/sudoku/${id}`,{
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ currentBoard: [newBoard] })
+            });
+        } catch (error) {
+            console.error('Error saving progress:', error);
         }
     };
 
@@ -104,6 +124,8 @@ function GamePage(){
         newBoard[index] = value === '' ? 0 : parseInt(value);
         setBoard(newBoard);
 
+        saveProgress(newBoard);
+
         if(checkWin(newBoard, gridSize)) {
             setGameStatus('won');
             recordWin();
@@ -125,7 +147,10 @@ function GamePage(){
 
     const resetGame = () => {
         setBoard([...game.board]);
+        setTimer(0);
         setGameStatus('playing');
+
+        saveProgress(game.board);
     };
 
     const formatTime = (seconds) => {
@@ -172,7 +197,7 @@ function GamePage(){
 
             {gameStatus === 'won' && (
                 <div className="win-message">
-                    🎉 Congratulations! You solved it in {formatTime(timer)}!
+                    Congratulations! You solved it in {formatTime(timer)}
                 </div>
             )}
         </div>
